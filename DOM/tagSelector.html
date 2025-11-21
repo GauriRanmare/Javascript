@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #third {
+            color: green !important;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!--
+   
+        ------------ Today's task ------------
+        a -> href, title, target, innerText
+        h2 -> innerText, style(border), title
+        p -> innerText, style(text-align:center)
+        input -> type(date),
+        input -> type(password), placeholder(Enter Password)
+        textarea -> placeholder(Enter Message)
+        iframe -> src
+        img -> src, alt, width, heigth
+   
+    -->
+
+
+    <!-- <tagName attributeName="attributeValue">innerText</tagName> -->
+
+
+    <a id="anchor">Hii im first anchor</a>
+    <input>
+    <a id="anchor">Hii im second anchor</a>
+    <h1 class="head1" style="color: red;">Heading 1</h1>
+    <h1 class="head" style="color: red;">Heading 1</h1>
+    <h1 class="head" id="third" style="color: red;">Heading 1</h1>
+    <h1 class="head" style="color: red;">Heading 1 im new Heading</h1>
+    <h1 class="head" style="color: red;">Heading 1</h1>
+    <h1 class="head" style="color: red;">Heading 1</h1>
+    <h1 class="head" style="color: red;">Heading 1</h1>
+    <h1 class="head" id="lastHead" style="color: red;">Heading 1</h1>
+
+
+    <script>
+        // let headTag = document.getElementsByTagName("h1") // return array
+        // let headTag = document.getElementsByTagName("h1")[2] // get tag of index 2
+        // console.log(headTag)
+
+
+        document.getElementsByTagName("h1")[2].innerText = "Hii im heading 1 with index 2"
+        document.getElementsByClassName("head")[2].innerText = "hii Im Pawan"
+        document.getElementById('lastHead').innerText = "Hii Im Last Haeding"
+        document.getElementById('lastHead').style.backgroundColor = "aqua"
+
+
+        // document.getElementById("anchor").innerText
+        // document.getElementById("anchor").href
+        document.getElementById("anchor").title = "Hii im Title😎"
+
+
+        // document.getElementsByTagName("input")[0].placeholder = "Hiiiii"
+        document.getElementsByTagName("input")[0].type = "file"
+
+
+        let head1 = document.getElementsByClassName("head1")[0]
+        head1.style.backgroundColor = "Green"
+        head1.style.color = "white"
+        head1.style.border = "2px solid red"
+    </script>
+</body>
+</html>

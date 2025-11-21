@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <textarea>Hello I'm Javascript</textarea>
+    <button onclick="SetColor(innerText)">Red</button>
+    <button onclick="SetColor(innerText)">Blue</button>
+    <button onclick="SetColor(innerText)">Yellow</button>
+<br>
+<br>
+    <button onclick="clearTag(innerText)">clear</button>
+<br>
+<br>
+    <button onclick="ReplaceTag(innerText)">Replace</button>
+    <input type="text" placeholder="search">
+    <input type="text" placeholder="replacement">
+
+
+    <script>
+        function SetColor(name) {
+            let colorTag = document.getElementsByTagName('textarea')[0]
+            colorTag.style.color = name
+        }
+
+        function clearTag() {
+            let clear = document.getElementsByTagName('textarea')[0].value = ""
+        }
+
+        function ReplaceTag() {
+            let textarea = document.getElementsByTagName('textarea')[0].value
+           
+            let search = document.getElementsByTagName('input')[0].value
+          
+            let replacement = document.getElementsByTagName('input')[1].value
+
+
+            let result = textarea.toLowerCase().replace(search.toLowerCase(), replacement)
+            document.getElementsByTagName('textarea')[0].value = result
+            console.log(result)
+     }
+    </script>
+
+</body>
+
+</html>

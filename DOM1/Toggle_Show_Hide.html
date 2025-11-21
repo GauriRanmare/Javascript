@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="dd">This is a toggleable paragraph.</p>
+    <button onclick="togglePara()">Show/Hide</button>
+</body>
+</html>
+<!--internal Js-->
+<script>
+    function togglePara(){
+        const para=document.getElementById("dd");
+        para.style.display=para.style.display==="none"?"block":"none";
+        //none mean show
+        //block mean hide
+         // ==:Compares values with type Coerion
+        // ===:compares values with type (strict comparison)
+    }
+</script>

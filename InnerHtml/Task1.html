@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" placeholder="Enter name">
+    <input type="number" placeholder="Enter age">
+    <input type="tel" placeholder="Enter phone">
+    <input type="date" placeholder="Enter Dob">
+    <input type="text" placeholder="Enter url">
+    <img src="" height="200" width="200">
+    <button onclick="heading()">submit</button>
+    <h1></h1>
+    <h2></h2>
+    <h3></h3>
+    <h4></h4>
+    
+    
+    <script>
+        function heading() {
+            let urltag = document.getElementsByTagName('input')[4].value
+               document.getElementsByTagName('img')[0].src = urltag
+               
+             let head = document.getElementsByTagName('input')[0].value
+            document.getElementsByTagName('h2')[0].innerText = head
+
+            let agetag = document.getElementsByTagName('input')[1].value
+            document.getElementsByTagName('h1')[0].innerText=agetag
+
+            let phonetag = document.getElementsByTagName('input')[2].value
+             document.getElementsByTagName('h3')[0].innerText=phonetag
+
+            let dateTag = document.getElementsByTagName('input')[3].value
+            document.getElementsByTagName('h4')[0].innerText=dateTag
+}
+    </script>
+
+
+</body>
+
+</html>

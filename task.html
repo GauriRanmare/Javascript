@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: math;
+        }
+
+
+        section {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+
+        input,
+        button {
+            width: 200px;
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 7px;
+            margin: 5px 0px;
+        }
+
+
+        table {
+            border: 1px solid gray;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+
+        tr,
+        th,
+        td {
+            border: 1px solid gray;
+            border-collapse: collapse;
+        }
+
+
+        th,
+        td {
+            padding: 10px;
+        }
+
+
+        .fail {
+            background-color: rgb(242, 99, 99);
+        }
+
+
+        .avg {
+            background-color: rgb(247, 247, 102);
+        }
+
+
+        .pass {
+            background-color: rgb(101, 237, 101);
+        }
+    </style>
+</head>
+
+
+<body>
+    <section>
+        <div class="box">
+            <div class="input-field">
+                <input type="text" placeholder="Student Name" id="stdName">
+            </div>
+            <div class="input-field">
+                <input type="text" placeholder="Student Roll No" id="stdRollNo">
+            </div>
+            <div class="input-field">
+                <input type="number" placeholder="Science Marks" id="stdSci">
+            </div>
+            <div class="input-field">
+                <input type="number" placeholder="Maths Marks" id="stdMath">
+            </div>
+            <div class="input-field">
+                <button onclick="showStudentResult()">Add Student</button>
+            </div>
+        </div>
+        <div class="box">
+            <h3>All Students Result List</h3>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Science</th>
+                    <th>Math</th>
+                    <th>Total</th>
+                </tr>
+                <!-- <tr class="fail">
+                    <td>1</td>
+                    <td>Pawan</td>
+                    <td>15</td>
+                    <td>35</td>
+                    <td>40</td>
+                    <td>30</td>
+                </tr> -->
+            </table>
+        </div>
+    </section>
+    <script>
+        let stdId = 1
+        function showStudentResult() {
+            let stdName = document.querySelector('#stdName').value
+            let stdRollNo = document.querySelector('#stdRollNo').value
+            let science = document.querySelector('#stdSci').value
+            let math = document.querySelector('#stdMath').value
+
+
+            let totalMarks = (science * 1) + (math * 1)
+            let percentage = (totalMarks / 200) * 100
+
+
+            let resultFlag;
+
+
+            if (percentage <= 30) {
+                resultFlag = 'fail'
+            } else if (percentage > 30 && percentage <= 70) {
+                resultFlag = 'avg'
+            } else {
+                resultFlag = 'pass'
+            }
+
+
+            document.querySelector('table').innerHTML += `
+            <tr class="${resultFlag}">
+                <td>${stdId++}</td>
+                <td>${stdName}</td>
+                <td>${stdRollNo}</td>
+                <td>${science}</td>
+                <td>${math}</td>
+                <td>${percentage} %</td>
+            </tr>
+            `
+        }
+    </script>
+</body>
+
+
+</html>

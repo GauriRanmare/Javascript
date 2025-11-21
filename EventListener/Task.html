@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <img src="" ><br>
+    <input type="text" placeholder="Url">
+    <input type="text" placeholder=" Enter aName">
+     <input type="text" placeholder="Enter a Job">
+
+     <h1></h1>
+    <h1></h1>
+    <h2>link</h2>
+    <h2>Link</h2>
+    <a href=""></a>
+    <a href=""></a>
+
+    <button onclick="Submit()">Submit</button>
+
+    <script>
+      
+      function Submit(){
+       let imgURl= document.getElementsByTagName('input')[0].value
+       document.getElementsByTagName('img')[0].src=imgURl
+      
+       let name1=document.getElementsByTagName('input')[1].value
+       document.getElementsByTagName('h1')[0].innerText=name1
+
+       let job1=document.getElementsByTagName('input')[2].value
+       document.getElementsByTagName('h1')[1].innerText=job1
+
+       let h2Tag= document.getElementsByTagName('h2')[0].innerText
+    let anchortag=document.getElementsByTagName('a')[0]
+    anchortag.innerText=h2Tag
+    anchortag.href="https://www.instagram.com/"
+    
+         let hTag= document.getElementsByTagName('h2')[1].innerText
+    let anchortag1=document.getElementsByTagName('a')[1]
+    anchortag1.innerText=hTag
+    anchortag1.href="https://www.facebook.com/"
+    
+    }
+
+
+
+    </script>
+</body>
+</html>

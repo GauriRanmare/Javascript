@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    #todo-container {
+      width: 300px;
+      margin: auto;
+    }
+
+    input {
+      padding: 8px;
+      width: 200px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      background: #f1f1f1;
+      margin-bottom: 5px;
+      border-radius: 5px;
+    }
+
+    li button {
+      background: brown;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="todo-container">
+    <h2>To Do List</h2>
+    <input type="text" id="todo-input" placeholder="Enter a task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let input = document.getElementById("todo-input");
+      let Text = input.value;
+
+     
+      document.getElementById("todo-list").innerHTML += 
+        "<li>" + Text + " <button onclick='deletebutton(this)'>Delete</button></li>";
+
+      input.value = ""; 
+    }
+
+    function deletebutton(button) {
+      button.parentElement.remove();
+    }
+  </script>
+
+</body>
+</html>

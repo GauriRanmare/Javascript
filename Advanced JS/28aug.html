@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  
+     <section>
+        <div class="mainBox">
+            <div class="listBox">
+                <ul>
+                    <li>
+
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+    <script>
+
+ let mainbox = document.querySelector('.mainBox')
+        fetch('https://fakestoreapi.com/products')
+            .then(res => res.json())
+            .then(res => {
+                for (let i = 0; i < res.length; i++) {
+                mainbox.innerHTML+=`
+                <div class="listBox">
+                    <ul>
+                        <li>${res[i].id}</li>
+                        <li>${res[i].title}</li>
+                        <li>${res[i].price}</li>
+                        <li>${res[i].description}</li>
+                        <li>${res[i].category}</li>
+                         <li>${res[i].image.img}</li>
+                    
+                        <ul>
+                            </div>
+                           `;
+                           
+                }
+            })
+            let img= document.querySelector['image'][0].src=""
+    </script>
+</body>
+</html>

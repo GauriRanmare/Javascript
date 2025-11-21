@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         let user = [
+            {
+            name: 'Gauri',
+            password:'12345',
+            city: 'Pune',
+            contact:'123456789',
+            hobbies:'dance'
+   } ];
+//    console.log(user)
+   let convert=JSON.stringify(user)
+//    console.log(convert)
+   localStorage.setItem('name',convert)
+   let localStorageData=localStorage.getItem('name')
+//    console.log(localStorageData)
+//    console.log(JSON.parse(localStorageData))
+   localStorage.removeItem('name')
+
+   setTimeout (function (){
+      localStorage.setItem('name',convert)
+   },5000);
+
+      let intervalid=setInterval(function(){
+      console.log('Hello Sakshi')
+        
+   },5000)
+   clearInterval(intervalid)
+
+    </script>
+</body>
+</html>

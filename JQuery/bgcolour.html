@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="select">
+        <option selected disabled>--Select Colour--</option>
+        <option value="Red">Red</option>
+        <option value="Green">Green</option>
+        <option value="Purple">Purple</option>
+        <option value="Orange">Orange</option>
+    </select>
+
+    <script src="./jquery-3.7.1.min.js"></script>
+    <script>
+        $('#select').change(function(){
+            let colorName=$(this).val()
+            document.querySelector('body').style.backgroundColor=colorName
+        })
+    </script>
+</body>
+</html>

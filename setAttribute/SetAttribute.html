@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>click me</button>
+    <script>
+        let btn=document.getElementsByTagName("button")[0]//return tag
+        btn.addEventListener('click',function() {})
+        //btn.setAttribute("attribute name","attributeValue")
+        btn.setAttribute("title","Hii i'm Title")
+        btn.setAttribute("style","background-color:red")
+
+        btn.removeAttribute("style")
+
+        let title=btn.getAttribute("title")
+        console.log(title)
+    </script>
+</body>
+</html>

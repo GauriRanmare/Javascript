@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="btn">Show Alert</button>
+    <button id="removeEvent">RemoveEvent</button>
+    <script>
+
+        //addEventListener
+
+        //let btn=document.getElementById("btn").addEventListener('click',showAlertOnClick)
+
+        let btns = document.getElementById("btn");
+        btns.addEventListener('click', showAlertOnClick)//event remove on
+
+        function showAlertOnClick() 
+        {  //name function
+            alert('hii im alert after click')
+        }
+
+
+
+        // function(){} = anonymous function function
+
+        let btn = document.getElementById("btn");
+        btn.addEventListener('click', function () 
+        {
+            alert('hii im alert after click')
+        })
+
+    </script>
+</body>
+
+</html>

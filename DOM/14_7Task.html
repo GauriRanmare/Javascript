@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input
+        value="https://hips.hearstapps.com/hmg-prod/images/dog-puppy-on-garden-royalty-free-image-1586966191.jpg?crop=0.752xw:1.00xh;0.175xw,0&resize=1200:*">
+    <img src="">
+    <input value="20px">//boderRadius
+    <input value="200">//height,width
+    <h1>Hello this is Heading1</h1>
+    <h2>https://media.tenor.com/3zBRB7FbwDsAAAAM/groei-it-charlottexangie.gif</h2>
+    <p></p>
+    <p>Lorem ipsum dolo provident!</p>
+    <u></u>
+    <img src="">
+    <a href="">instagram</a>
+    <b></b>
+    <input>
+    <iframe></iframe>
+    <h3></h3>
+      <pre>Lorem, ipsum dolor sit
+                            amet consectetur adipisicing elit.
+ Harum sequi repellat 
+      eveniet eaque</pre>
+
+
+    <script>
+        //         //get form input and set in src
+        let imgurl = document.getElementsByTagName('input')[0].value//url
+        let imgborder = document.getElementsByTagName('input')[1].value//boder
+        let imgsize = document.getElementsByTagName('input')[2].value//size
+console.log(imgsize)
+
+//set
+        let image = document.getElementsByTagName('img')[0]
+        image.src = imgurl
+        image.height = imgsize
+        image.width = imgsize
+        image.style.borderRadius = imgborder
+
+
+        //h1->p
+        let head = document.getElementsByTagName('h1')[0].innerText
+        document.getElementsByTagName('p')[0].innerText = head
+
+        //set instagram link in a href
+        let set = document.getElementsByTagName('a')[0].href = "https://www.instagram.com/"
+
+        //h2 url->img src
+        let imagetag = document.getElementsByTagName('h2')[0].innerText;
+        document.getElementsByTagName('img')[1].src = imagetag;
+
+        //p-underline tag
+        let para = document.getElementsByTagName('p')[1].innerText
+        document.getElementsByTagName('u')[0].innerText = para
+
+        //h2->set(uppercas,font-color,style-text)
+        let h2Tag = document.getElementsByTagName('h1')[0]
+        h2Tag.style.textTransform = "Uppercase"
+        h2Tag.style.backgroundColor = "yellow"
+        h2Tag.style.color = "red"
+        h2Tag.style.fontStyle = 'italic'
+        h2Tag.style.fontSize = '50px'
+
+        //p text->set into bold
+
+        let paragraph = document.getElementsByTagName('p')[0].innerText
+        document.getElementsByTagName('b')[0].innerText = paragraph
+
+        //input tag -> plaseholder
+
+        let inputTag = document.getElementsByTagName('input')[3]
+        inputTag.placeholder = "Enter Password"
+        inputTag.style.textTransform = "Uppercase"
+
+        //ifream
+        let iframe1 = document.getElementsByTagName("iframe")[0]
+        iframe1.src = "https://www.youtube.com/embed/6d5SS0gS5bU?si=eG2CuA_F3C5cATyi"
+
+        //date
+        document.getElementsByTagName("input")[3].type = "date"
+
+        //pre->h3
+        let preTag=document.getElementsByTagName('pre')[0].innerText
+        document.getElementsByTagName('h3')[0].innerText=preTag
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!-- Dictionary.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+section {
+    display: flex;
+    justify-content: center;
+    padding-top: 30px;
+}
+
+
+input,
+button {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 7px;
+    font-size: 1.1rem;
+}
+
+
+input {
+    width: 300px;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+.line {
+    border: 1px solid gray;
+    margin: 20px 0px;
+}
+
+
+.mainBox {
+    width: 70%;
+}
+
+
+.word,
+.searchBox {
+    text-align: center;
+}
+
+
+.word {
+    font-size: 1.5rem;
+    text-transform: capitalize;
+}
+
+
+p{
+    margin-top: 20px;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+
+ul{
+    border-bottom: 1px solid gray;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+
+li{
+    margin-left: 20px;
+}
+
+    </style>
+</head>
+
+    </style>
+</head>
+
+
+<body>
+    <section>
+        <div class="mainBox">
+            <div class="searchBox">
+                <input type="text" placeholder="Enter Word here..." id="input">
+                <button id="search">Seach Word</button>
+            </div>
+            <div class="line"></div>
+            <div class="result">
+                <h3 class="word"></h3>
+                <div class="definationBox">
+                    <!--
+                    <p>Part of Speech : noun</p>
+                    <ul>
+                        <li></li>
+                    </ul>
+                    -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<script>
+let word = document.querySelector('#input')
+let searchBtn = document.querySelector('#search')
+let headingWord = document.querySelector('.word')
+let definationBox = document.querySelector('.definationBox')
+
+
+searchBtn.addEventListener('click', function () {
+    let searchApi = `https://api.dictionaryapi.dev/api/v2/entries/en/${word.value}`
+    fetch(searchApi)
+        .then(res => res.json())
+        .then(res => {
+            headingWord.innerText = res[0].word
+            let result = res[0].meanings
+            definationBox.innerHTML = ''
+            let audio = document.createElement('audio')
+            audio.src = res[0].phonetics[0].audio == '' ? '' : res[0].phonetics[0].audio
+            audio.controls = true
+           
+            for (let i = 0; i < result.length; i++) {
+
+
+                let pTag = document.createElement('p')
+                pTag.innerText = 'Part of Speech : ' + result[i].partOfSpeech
+               
+                let ul = document.createElement('ul')
+                for (let j = 0; j < result[i].definitions.length; j++) {
+                    let li = document.createElement('li')
+                    li.innerText = result[i].definitions[j].definition
+                    ul.appendChild(li)
+                }
+
+
+                definationBox.appendChild(audio)
+                definationBox.appendChild(pTag)
+                definationBox.appendChild(ul)
+            }
+        })
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello My name is gauri i am currently learning MEAN stack.</h1>
+    <input type="text" placeholder="Seperate">
+    <!--<input type="text" placeholder="Limit">-->
+    <button onclick="replace()">Replace</button>
+    <script>
+        function replace(){
+     let data=  document.getElementsByTagName("h1")[0].innerText
+    // console.log(data);
+     let old=document.getElementsByTagName("input")[0].value
+     //let update=document.getElementsByTagName("input")[0].value
+    //  console.log(update);
+     console.log(old);
+    console.log(data.replace(old));
+     document.getElementsByTagName("h1")[0].innerText=data.replace(old,'')
+     
+      }
+    </script>
+</body>
+</html>

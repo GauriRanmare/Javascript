@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <a id="anchor">HI</a>
+    <h2>Heading2</h2>
+    <p>This is javascript</p>
+    <input>
+    <input>
+    <textarea></textarea>
+    <iframe></iframe>
+    <img>
+    <script>
+        //a
+
+        let a = document.getElementById("anchor");
+        a.href = "http://www.instagram.com"
+        a.title = "instagram"
+
+
+        let an = document.getElementById("anchor")
+        an.target = "_blank"
+        an.innerText = "instagram"
+        an.style.backgroundColor = "yellow"
+
+//Tag la direct value set karne 
+//tag //
+        //document.getElementById("anchor").href = "http://www.instagram.com"
+        // document.getElementById("anchor").title = "instagram"
+        //document.getElementById("anchor").innerText = "instagram"
+        //document.getElementById('anchor').style.backgroundColor = "yellow"//me
+        //Set background color of element anchor to yellow using .style.backgroundColor
+
+        //h2
+
+        let h = document.getElementsByTagName("h2")[0]
+        h.innerText = "This is Heading2"
+        h.style.border = "2px solid red"
+        h.title = " The Heading "
+
+
+        // document.getElementsByTagName("h2")[0].innerText = "This is Heading2"
+        // document.getElementsByTagName("h2")[0].style = "border: 2px solid red"
+        // document.getElementsByTagName("h2")[0].title = "This is Heading2 "
+
+        //p
+
+        let p = document.getElementsByTagName("p")[0]
+        p.innerText = "I am doing Task"
+        p.style.border = "2px solid Blue"
+        p.style.textAlign = "center"
+        // document.getElementsByTagName("p")[0].innerText = "I am doing Task"
+        // document.getElementsByTagName("p")[0].style = "border: 2px solid Blue"//me
+        // document.getElementsByTagName("p")[0].style.textAlign = "center"
+
+
+        //input
+
+        document.getElementsByTagName("input")[0].type = "date"
+
+        let input = document.getElementsByTagName("input")[1];
+        input.placeholder = "Enter Password"
+        input.type = "password" //variable consider that they are type
+
+        //document.getElementsByTagName("input")[1].placeholder = "Enter Password"
+        //document.getElementsByTagName("input")[1].type = "password"
+
+        //textarea
+
+        document.getElementsByTagName("textarea")[0].placeholder = "Enter Message";
+
+        // // iframe 
+
+        // document.getElementsByTagName("iframe")[0].src="https://www.youtube.com/embed/9a4izd3Rvdw?si=4pCUq64ZqNNDX-GS"
+
+        let i = document.getElementsByTagName("iframe")[0]
+        i.src = "https://www.youtube.com/embed/9a4izd3Rvdw?si=4pCUq64ZqNNDX-GS"
+
+        //img
+        let img = document.getElementsByTagName("img")[0];
+        img.src = "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630 ";
+        img.alt = "image";
+        img.weight = 100;
+        img.height = 100;
+
+    </script>
+</body>
+
+</html>

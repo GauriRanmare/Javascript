@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <img src="" alt="" width="500" height="500">
+     <select id="select">
+        <option selected disabled>--Select image--</option>
+        <option value="https://cdn.britannica.com/39/226539-050-D21D7721/Portrait-of-a-cat-with-whiskers-visible.jpg">Orange Cat</option>
+        <option value="https://hips.hearstapps.com/hmg-prod/images/baby-rabbit-in-meadow-royalty-free-image-1717078659.jpg?crop=1.00xw:0.754xh;0,0.199xh&resize=1200:*">Rabbit</option>
+        <option value="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8cGFuZGF8ZW58MHx8MHx8fDA%3D">Panda</option>
+        <option value="https://images.pexels.com/photos/1054655/pexels-photo-1054655.jpeg?cs=srgb&dl=pexels-hsapir-1054655.jpg&fm=jpg">Elephant</option>
+    </select>
+
+    <script src="./jquery-3.7.1.min.js"></script>
+    <script>
+        $('#select').change(function(){
+            let img=$(this).val()
+            document.querySelector('img').src=img
+        })
+    </script>
+</body>
+</html>
+</body>
+</html>

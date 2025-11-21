@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button onclick="showImageOnclick()">show Image </button>
+    <button onclick="showHeadInnerText()">get value from input</button>
+    <img src="" alt="" width="">
+    <div class="box"></div>
+
+    <button onclick="Onclick()">click me </button>
+    <!--<h1>https://media.istockphoto.com/id/1550071750/photo/green-tea-tree-leaves-camellia-sinensis-in-organic-farm-sunlight-fresh-young-tender-bud.jpg?s=612x612&w=0&k=20&c=RC_xD5DY5qPH_hpqeOY1g1pM6bJgGJSssWYjVIvvoLw=
+    
+ </h1>-->
+    <input type="text" placeholder="Enter Image Url">
+    <input type="text" placeholder="Enter Image width">
+    <input type="text" placeholder="Enter Image height">
+    <input type="text" placeholder="Enter Image radius">
+    <button onclick="Image()">Show Image</button>
+    <img>
+    <script>
+        function showImageOnclick(){
+            document.getElementsByTagName("img")[0].src="https://static.vecteezy.com/system/resources/thumbnails/049/855/347/small_2x/nature-background-high-resolution-wallpaper-for-a-serene-and-stunning-view-photo.jpg"
+            document.getElementsByClassName("box")[0].innerHTML=`
+            <h1>Hii I am heading</h1>
+            <input>`
+        }
+        // //showImageOnclick()
+
+        function showHeadInnerText(){
+            let head=document.getElementsByTagName('input')[0].value
+            alert(head)
+        }
+        document.getElementsByClassName('box')[0].innerHTML=`
+            <h1>Hello Im Div Tag</h1>
+        <img src="https://t3.ftcdn.net/jpg/02/70/35/00/360_F_270350073_WO6yQAdptEnAhYKM5GuA9035wbRnVJSr.jpg">
+        <i>Im Italic</i>
+        <a href=""></a>
+        <p> Hello im paragraph</p>
+        `
+        function Onclick() {
+            let heading = document.getElementsByTagName('input')[0].value
+            document.getElementsByTagName('img')[0].src = heading
+        }
+        function Image() {
+            let imgurl = document.getElementsByTagName('input')[0].value
+            let imgwidth = document.getElementsByTagName('input')[1].value
+            let imgheight = document.getElementsByTagName('input')[2].value
+            let imgradius = document.getElementsByTagName('input')[3].value
+
+            let i = document.getElementsByTagName('img')[1]
+            i.src = imgurl
+            i.width = imgwidth
+            i.height = imgheight
+            i.style.borderRadius = imgradius
+       }
+        //Image()
+
+    </script>
+</body>
+
+</html>

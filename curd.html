@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        section .mainBox .formBox {
+            display: flex;
+            justify-content: space-evenly;
+        }
+        .createForm,
+        .updateForm {
+            width: 30%;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            border: none;
+            font-size: 1.1rem;
+            outline: none;
+        }
+        .inputField {
+            border: 1px solid gray;
+            border-radius: 7px;
+            padding: 7px;
+            margin: 5px 0px;
+        }
+        #uptBtn,
+        #crtBtn {
+            width: 100%;
+            border: 1px solid gray;
+            border-radius: 7px;
+            padding: 7px;
+            font-size: 1.1rem;
+            margin: 5px 0px;
+            cursor: pointer;
+        }
+        h2 {
+            background-color: orange;
+            margin: 5px 0px;
+            padding: 10px;
+            border-radius: 7px;
+        }
+        .resultBox{
+            padding: 0px 30px;
+        }
+        table{
+            width: 100%;
+            margin-top: 20px;
+        }
+        table,tr{
+            border-collapse: collapse;
+        }
+        table,tr,th,td{
+            border: 1px solid gray;
+            padding: 10px;
+        }
+        .edit,.del{
+            font-size: 1rem;
+            padding: 7px 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            color: white;
+        }
+        .edit{
+            background-color: rgb(123, 123, 239);
+        }
+        .del{
+            background-color: rgb(237, 108, 108);
+        }
+        img{
+            width: 20%;
+            height: 200px;
+        }
+        .emptyBox{
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="mainBox">
+            <div class="formBox">
+                <div class="createForm">
+                    <h2>Create Employee</h2>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Name" id="crtName">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Email" id="crtEmail">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Phone" id="crtPhone">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter City" id="crtCity">
+                    </div>
+                    <div class="btnField">
+                        <button id="crtBtn">Create Employee</button>
+                    </div>
+                </div>
+                <div class="updateForm">
+                    <h2>Update Employee</h2>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Name" id="uptName">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Email" id="uptEmail">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter Phone" id="uptPhone">
+                    </div>
+                    <div class="inputField">
+                        <input type="text" placeholder="Enter City" id="uptCity">
+                    </div>
+                    <div class="btnField">
+                        <button id="uptBtn">Update Employee</button>
+                    </div>
+                </div>
+            </div>
+            <div class="resultBox">
+                <div class="emptyBox">
+                    <img src="./assets/emptyList.gif" alt="">
+                    <h4>Empty List</h4>
+                </div>
+               <div class="tableBox">
+                 <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+               </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let employeeList = [];
+        let createBtn = document.querySelector('#crtBtn')
+        let updateBtn = document.querySelector('#uptBtn')
+        let tbody = document.querySelector('tbody')
+
+        function showAllEmployees() {
+            if (employeeList.length <= 0) {
+                document.querySelector('.emptyBox').style.display = 'block'
+                document.querySelector('.tableBox').style.display = 'none'
+            } else {
+                document.querySelector('.emptyBox').style.display = 'none'
+                document.querySelector('.tableBox').style.display = 'block'
+                tbody.innerHTML = ''
+                for (let i = 0; i < employeeList.length; i++) {
+                    tbody.innerHTML += `
+                    <tr>
+                        <td>${i + 1}</td>
+                        <td>${employeeList[i].empName}</td>
+                        <td>${employeeList[i].empEmail}</td>
+                        <td>${employeeList[i].empPhone}</td>
+                        <td>${employeeList[i].empCity}</td>
+                        <td align="center">
+                            <button class="edit">Edit</button>
+                            <button class="del" onclick="deleteRow(${i})">Delete</button>
+                        </td>
+                    </tr>
+                    `
+                }
+            }
+        }
+
+        createBtn.addEventListener('click', function () {
+            let name = document.querySelector('#crtName')
+            let email = document.querySelector('#crtEmail')
+            let phone = document.querySelector('#crtPhone')
+            let city = document.querySelector('#crtCity')
+
+            let empObj = {
+                empName: name.value,
+                empEmail: email.value,
+                empPhone: phone.value,
+                empCity: city.value
+            }
+
+            employeeList.push(empObj)
+            showAllEmployees()
+
+            name.value = ''
+            email.value = ''
+            phone.value = ''
+            city.value = ''
+        })
+
+        function deleteRow(index) {
+            employeeList.splice(index, 1)
+            showAllEmployees()
+        }
+
+        showAllEmployees()
+    </script>
+</body>
+</html>

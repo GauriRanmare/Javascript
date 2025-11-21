@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+
+        let user = {
+            name: 'Gauri',
+            city: 'Pune'
+        };
+        //convert the object into JSON
+        let convertData = JSON.stringify(user)
+
+
+        //Store in local stronge
+        localStorage.setItem("Gauri", convertData)//key,value
+        // console.log(convertData)
+
+        //real formate
+        // origimal and parse the stored data
+        // let origialData = localStorage.getItem("Gauri")
+        // let parseused = JSON.parse(origialData);
+        // console.log("city:", parseused);
+
+
+         let removet = localStorage.removeItem('Gauri')
+        //console.log(removet)
+
+    </script>
+</body>
+
+</html>

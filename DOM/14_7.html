@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!--<img alt="" height='' width=''
+        src="https://images.unsplash.com/photo-1575936123452-b67c3203c357?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aW1hZ2V8ZW58MHx8MHx8fDA%3D">
+    <h1>hii</h1>-->
+    <a href="">Facebook</a>
+    <h2>200</h2>
+    <h3>password</h3>
+    <input>
+    <img src="">
+    <input value="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Jt3j9f9706kCNz-gRAeaDwj9O7t0QMUeNA&s">
+    <img src="">
+    <input value="20px">
+    <input value="200">
+    <script>
+        //img.src->h1 how to set image tags attribute src into h1 innertext
+        // let image = document.getElementsByTagName('img')[0].src
+        // document.getElementsByTagName('h1')[0].innerText = image
+        //console.log(image)
+
+        //how to set href in anchor using javascript
+        //e.g:<a href="">facebook</a>
+        // let anchor = document.getElementsByTagName('a')[0]
+        // anchor.href = "https://www.facebook.com/"
+
+        //get h2 tag innerText and set into img width attribute
+        //<h2>200</h2>
+        //<img width="">
+        // let heading = document.getElementsByTagName('h2')[0].innerText
+        // document.getElementsByTagName('img')[0].width = heading
+
+
+        let head3 = document.getElementsByTagName('h3')[0].innerText
+        let i = document.getElementsByTagName('input')[0].type = head3
+        i.style.textTransform= "lowercase"
+
+        //<img>
+        //set boder radius and new src intoimage tag
+
+        // let im=document.getElementsByTagName('img')[1]
+        // im.src="https://i.pinimg.com/236x/7a/23/b1/7a23b17de2db58d12f3561351c793e05.jpg"
+        // im.style.borderRadius="40px"
+        // im.alt
+        // im.height="300"
+        // im.width="400"
+
+// let inputTag=document.getElementsByTagName('input')[1].value
+// document.getElementsByTagName('img')[1].src=inputTag
+
+
+
+
+ let imgUrl = document.getElementsByTagName('input')[1].value;
+  let imgRadius = document.getElementsByTagName('input')[2].value;
+  let imgSize = document.getElementsByTagName('input')[3].value;
+
+  let imageTag = document.getElementsByTagName('img')[1];
+  imageTag.src = imgUrl;
+  imageTag.width = imgSize;
+  imageTag.height = imgSize;
+  imageTag.style.borderRadius = imgRadius;
+
+    </script>
+</body>
+
+</html>

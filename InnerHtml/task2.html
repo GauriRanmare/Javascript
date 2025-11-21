@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <textarea>Hello javascript</textarea>
+
+  <button onclick="lowerTag()">lowercase</button>
+  <button onclick="upperTag()">uppercase</button>
+  <button onclick="capitalizeTag()">capitalizecase</button>
+  <script>
+
+    function lowerTag() {
+      let textareaTag = document.getElementsByTagName('textarea')[0]
+      textareaTag.style.textTransform = "lowercase"
+    }
+
+    function upperTag() {
+      let textareaTag = document.getElementsByTagName('textarea')[0]
+      textareaTag.style.textTransform = "uppercase"
+    }
+
+    function capitalizeTag() {
+      let textareaTag = document.getElementsByTagName('textarea')[0]
+      textareaTag.style.textTransform = "capitalize"
+    }
+
+
+  </script>
+
+</body>
+
+</html>

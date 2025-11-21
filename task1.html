@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+
+<body>
+
+
+    <!--
+        ? <> -> ancel bracket
+        ? <h1></h1> -> Tag
+        ? <h1 class="head1">Heading 1</h1> -> Element
+    -->
+
+
+    <h1>Hii Im Heading 1 From Js</h1>
+    <h1 attributeName="attributeValue">InnerText</h1> 
+
+
+    <img src="" width="200" height="200" alt="">
+    <script>
+        let head1 = document.querySelector('h1')
+        head1.setAttribute('class', 'head-new')
+        head1.setAttribute('id', 'head1')
+        head1.setAttribute('style', 'background-color:red;color:green;')
+        head1.setAttribute('title', 'Hii im Heading 1 😎')
+
+
+        head1.innerText = 'Iron Man 😎'
+        head1.setAttribute('value', 'https://preview.redd.it/ironman-drawn-by-me-using-colored-pencils-v0-hvhlbmna6vid1.jpeg?auto=webp&s=e509def82b343b29c2427425b61f80f49eaa6711')
+
+
+        let imgUrl = head1.getAttribute('value')
+        let imgTag = document.querySelector('img')
+        imgTag.setAttribute('src', head1.getAttribute('value'))
+
+
+        head1.removeAttribute('class')
+        head1.removeAttribute('id')
+
+
+        imgTag.removeAttribute('width')
+    </script>
+</body>
+
+
+</html>
+

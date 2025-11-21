@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bulb </title>
+</head>
+<body>
+
+<div style="text-align:center; margin-top: 50px;">
+  <img id="bulb" src="https://www.w3schools.com/js/pic_bulboff.gif" width="100">
+  <p id="label">Bulb Task</p>
+
+  <input type="text"  placeholder="Enter color">
+  <br><br>
+
+  <button onclick="turnOn()">Turn On</button>
+  <button onclick="turnOff()">Turn Off</button>
+  <button onclick="setColor()">Set Color</button>
+
+</div>
+
+<script>
+  
+
+  function turnOn() {
+    bulb.src = "https://www.w3schools.com/js/pic_bulbon.gif";
+  }
+
+  function turnOff() {
+    bulb.src = "https://www.w3schools.com/js/pic_bulboff.gif";
+  }
+
+  function setColor() {
+   let inputag= document.getElementsByTagName('input')[0].value
+    document.getElementsByTagName('img')[0].style.backgroundColor=inputag
+   
+  }
+
+
+</script>
+</body>
+</html>

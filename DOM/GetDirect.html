@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="http://www.instagram.com" innerText = "Im here"title = "instagram"id="anchor"style.backgroundColor = "yellow">anchor</a>
+   
+ <h2 innerText = "This is Heading2" style.border = "2px solid red"  h.title = " The Heading ">Heading</h2>
+<p innerText = "I am doing Task" style.border = "2px solid Blue" style.textAlign = "center">Paragraph</p>
+<input>
+<input type = "date" placeholder = "Enter Password" type = "password">
+
+<img src = "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630 "></img>
+    <script>
+        let anchorTag = document.getElementById("anchor")
+        console.log(anchorTag.href)
+        console.log(anchorTag.title)
+        console.log(anchorTag.style.backgroundColor)
+        console.log(anchorTag.innerText)
+
+         let h = document.getElementsByTagName("h2")[0]
+         console.log(h.innerText)
+         console.log(h.style.border)
+         console.log(h.title)
+
+  let p = document.getElementsByTagName("p")[0]
+       console.log(p.innerText) 
+       console.log(p.style.border)
+        console.log(p.style.textAlign)
+
+        
+        document.getElementsByTagName("input")[0].type
+
+        let input = document.getElementsByTagName("input")[1];
+        console.log(input.placeholder)
+       console.log(input.type)
+
+          let img = document.getElementsByTagName("img")[0];
+        img.src = "https://images.ctfassets.net/hrltx12pl8hq/28ECAQiPJZ78hxatLTa7Ts/2f695d869736ae3b0de3e56ceaca3958/free-nature-images.jpg?fit=fill&w=1200&h=630 ";
+        console.log(img.alt) 
+        console.log(img.weight) 
+        console.log(img.height) 
+        
+    </script>
+</body>
+
+</html>

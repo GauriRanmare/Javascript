@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Profile Card</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    .card {
+      width: 250px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      padding: 20px;
+      display: none;
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+    }
+
+    .card a {
+      display: inline-block;
+      margin: 5px;
+      text-decoration: none;
+      color: white;
+      background-color: #4a90e2;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Profile Form</h2>
+  <input type="text" placeholder="Image URL" id="img"><br>
+  <input type="text" placeholder="Your Name" id="name"><br>
+  <input type="text" placeholder="Your Job" id="job"><br>
+  <button onclick="Submit()">Submit</button>
+
+  <div class="card" id="card">
+    <img id="cardImg" src="" alt="Profile">
+    <h3 id="cardName"></h3>
+    <p id="cardJob"></p>
+    <a id="insta" href="https://www.instagram.com" target="_blank">Instagram</a>
+    <a id="fb" href="https://www.facebook.com" target="_blank">Facebook</a>
+  </div>
+
+  <script>
+    function Submit() {
+      let img = document.getElementById("img").value;
+      let name = document.getElementById("name").value;
+      let job = document.getElementById("job").value;
+
+      document.getElementById("cardImg").src = img;
+      document.getElementById("cardName").innerText = name;
+      document.getElementById("cardJob").innerText = job;
+
+      document.getElementById("card").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

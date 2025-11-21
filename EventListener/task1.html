@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ <img src="" ><br>
+    <input type="text" placeholder="Url">
+    <input type="text" placeholder=" Enter aName">
+     <input type="text" placeholder="Enter a Job">
+
+     <h1></h1>
+    <h1></h1>
+
+    <button onclick="Submit()">Submit</button>
+
+    <script>
+         function Submit(){
+       let imgURl= document.getElementsByTagName('input')[0].value
+       document.getElementsByTagName('img')[0].src=imgURl
+      
+       let name1=document.getElementsByTagName('input')[1].value
+       document.getElementsByTagName('h1')[0].innerText=name1
+
+       let job1=document.getElementsByTagName('input')[2].value
+       document.getElementsByTagName('h1')[1].innerText=job1
+         }
+         
+    </script>
+</body>
+</html>
